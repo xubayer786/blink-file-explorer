@@ -1,0 +1,71 @@
+﻿[package]
+name = "blink"
+version = "1.0.0"
+edition = "2021"
+description = "Blink File Explorer - a lightning fast Windows 11 style file explorer written in Rust"
+
+[[bin]]
+name = "blink"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.29", default-features = false, features = ["glow", "default_fonts"] }
+egui = "0.29"
+raw-window-handle = "0.6"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "gif", "webp", "bmp", "ico", "tiff", "tga", "pnm", "qoi"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+tar = "0.4"
+flate2 = "1"
+calamine = "0.40"
+rust_xlsxwriter = { version = "0.107", default-features = false }
+syntect = { version = "5", default-features = false, features = ["default-fancy"] }
+jwalk = "0.8"
+notify = { version = "6", default-features = false }
+rodio = { version = "0.19", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+
+[dependencies.windows]
+version = "0.58"
+features = [
+    "Foundation",
+    "Storage",
+    "Storage_Streams",
+    "Data_Pdf",
+    "Win32_Foundation",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Controls",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Dwm",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_System_Com_Urlmon",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Ole",
+    "Win32_System_DataExchange",
+    "Win32_System_Memory",
+    "Win32_System_Registry",
+    "Win32_System_Variant",
+    "Win32_System_SystemServices",
+    "Win32_System_Threading",
+    "Win32_System_WinRT",
+    "Win32_Media_MediaFoundation",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_Security",
+]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = true
+panic = "abort"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
